@@ -1,8 +1,13 @@
+import 'package:checkout/Features/checkout/data/datasource/checkout_remote_data_source.dart';
+import 'package:checkout/Features/checkout/data/repo/checkout_repo_impl.dart';
+import 'package:checkout/Features/checkout/presentation/cubit/checkout_cubit.dart';
 import 'package:checkout/Features/checkout/presentation/widgets/cart_info_item.dart';
 import 'package:checkout/Features/checkout/presentation/widgets/payment_methods_bottom_sheet.dart';
 import 'package:checkout/Features/checkout/presentation/widgets/total_price_widget.dart';
+import 'package:checkout/core/utils/api_service.dart';
 import 'package:checkout/core/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class MyCartViewBody extends StatelessWidget {
   const MyCartViewBody({super.key});
@@ -33,7 +38,15 @@ class MyCartViewBody extends StatelessWidget {
                   borderRadius: BorderRadius.circular(16),
                 ),
                 builder: (context) {
-                  return const PaymentMethodsBottomSheet();
+                  return BlocProvider(
+                    create: (context) => CheckoutCubit(
+                      checkoutRepo: CheckoutRepoImpl(
+                          checkoutRemoteDataSource:
+                              CheckoutRemoteDataSourceImpl(
+                                  apiService: ApiService())),
+                    ),
+                    child: const PaymentMethodsBottomSheet(),
+                  );
                 },
               );
             },
