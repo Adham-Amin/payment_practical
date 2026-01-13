@@ -4,7 +4,10 @@ import 'package:flutter/material.dart';
 class PaymentMethodsListView extends StatefulWidget {
   const PaymentMethodsListView({
     super.key,
+    required this.onPaymentMethodChanged,
   });
+
+  final Function(bool isStripe) onPaymentMethodChanged;
 
   @override
   State<PaymentMethodsListView> createState() => _PaymentMethodsListViewState();
@@ -31,6 +34,7 @@ class _PaymentMethodsListViewState extends State<PaymentMethodsListView> {
               onTap: () {
                 activeIndex = index;
                 setState(() {});
+                widget.onPaymentMethodChanged(index == 0);
               },
               child: PaymentMethodItem(
                 isActive: activeIndex == index,

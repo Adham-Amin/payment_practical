@@ -2,6 +2,7 @@ import 'package:checkout/Features/checkout/data/datasource/checkout_remote_data_
 import 'package:checkout/Features/checkout/domain/repo/checkout_repo.dart';
 import 'package:checkout/core/error/failure.dart';
 import 'package:dartz/dartz.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 
 class CheckoutRepoImpl extends CheckoutRepo {
   final CheckoutRemoteDataSource checkoutRemoteDataSource;
@@ -28,6 +29,8 @@ class CheckoutRepoImpl extends CheckoutRepo {
       await checkoutRemoteDataSource.showPaymentSheet();
 
       return const Right(null);
+    } on StripeException catch (e) {
+      return Left(ServerFailure(errMessage: e.error.message.toString()));
     } catch (e) {
       return Left(ServerFailure(errMessage: e.toString()));
     }
